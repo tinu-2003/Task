@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>number checker</title>
+
+      <style>
+
+        /* Body styling */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #000000; /* Black background */
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Outer box */
+#box {
+    background-color: #1e1e1e; /* Dark background */
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Inner content */
+#box1 {
+    text-align: center;
+    color: white;
+}
+
+/* Heading */
+#box1 h1 {
+    margin-bottom: 20px;
+}
+
+/* Input field */
+#num {
+    width: 250px;
+    padding: 10px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    text-align: left;
+    box-shadow: 0 0 5px #3f8df4;
+}
+
+/* Button */
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    background-color: #f5f5f5;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+        
+      </style>
+
+</head>
+<body>
+    <div id="box">
+        <div id="box1">
+            <h1>Number Checker</h1>
+            <input id="num" type="number">
+            <br><br>
+         <button  onclick="check()">check</button>
+         <p id="data"></p>
+        </div>
+        
+    </div>
+
+    <script>
+        function check(){
+            let n = document.getElementById("num").value
+            let change = document.getElementById("data")
+            console.log(n);
+
+            if(n>0){
+                change.innerHTML = "the postive",
+                  data.style.color="green"
+
+            }
+            else if (n<0){
+                change.innerHTML = "the negative",
+                  data.style.color="red"
+
+
+            }
+
+            else{
+                change.innerHTML = "Zero",
+                  data.style.color="yellow"
+
+
+            }
+            
+        }
+    </script>
+</body>
+</html>

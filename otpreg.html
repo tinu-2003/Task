@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>otp</title>
+  <style>
+   * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100%;
+    width: 100%;
+}
+
+/* Background Image Styling */
+body {
+    background: url('https://e1.pxfuel.com/desktop-wallpaper/398/435/desktop-wallpaper-login-page-login.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Centering the form box */
+#box {
+    width: 350px;
+    margin: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.1);
+    padding: 40px 30px;
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Heading */
+#box h1 {
+    text-align: center;
+    color: #fff;
+    margin-bottom: 30px;
+}
+
+/* Input styling */
+#box input {
+    display: block;
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* Button styling */
+#box button {
+    width: 100%;
+    padding: 10px;
+    background-color: #1e824c;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+
+
+
+  </style>
+</head>
+<body>
+
+   <div id="box">
+        <h1>Registration</h1>
+        <form action="">
+            <input type="text" name="" id="name" placeholder="Name" required>
+            <input type="email" name="" id="email" placeholder="Email" required>
+            <input type="password" name="" id="pass" placeholder="Password" required>
+            <button onclick="otp()">Sign Up</button>
+        </form>
+    
+   </div>
+    <script>
+        function otp(){
+           let name= document.getElementById("name").value;
+           let email = document.getElementById("email").value;
+           let pass = document.getElementById("pass").value
+
+        //    console.log(name,email,pass);
+          
+
+        if(name!="" && email!="" && pass!=""){
+
+    
+           
+            const num = Math.floor(Math.random()*10000)
+                alert( "Your OTP for sign Up is " +num)
+                }
+
+                else{
+                    alert("Error...! fill all  the details for otp")
+                }
+        }
+    </script>
+
+</body>
+</html>
