@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bmi calculator</title>
+    <!-- bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        #heading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 70px;
+            background-color: rgb(40, 39, 39);
+            color: white;
+        }
+
+        #center {
+            background-color: rgba(255, 77, 0, 0.608);
+            width: 100%;
+            height: 650px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #footer {
+            height: 70px;
+            background-color: rgb(40, 39, 39);
+        }
+
+        #box {
+            background-color: white;
+            height: 500px;
+            width: 900px;
+            display: flex;
+            justify-content: space-between;
+            padding: 80px;
+        }
+
+        #gif {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: -100px;
+
+        }
+
+        #content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+            justify-items: flex-start;
+            margin-top: -50px;
+            /* padding: 20px; */
+            width: 40%;
+        }
+
+        #btn {
+            gap: 50px;
+        }
+
+      
+    </style>
+</head>
+
+<body>
+    <!-- heading BMI Calculator -->
+    <div id="heading">
+        <h1>BMI CALCULATOR</h1>
+    </div>
+    <!-- center section -->
+    <div id="center">
+
+        <div id="box">
+            <!-- image section -->
+            <div id="gif">
+                <img style="height: 300px; width: 100%;"
+                    src="https://png.pngtree.com/png-vector/20220621/ourmid/pngtree-bmi-cartoon-vector-illustration-depicting-medical-concept-unhealthy-vector-body-vector-png-image_47239794.jpg"
+                    alt="">
+            </div>
+
+            <!-- content section -->
+            <div id="content">
+                <h2>Calculate Your BMI</h2>
+                    <label for="">Weight(Kg)</label>
+                    <input type="number" id="weight" class="in">
+                    <label for="">Height(Cm)</label>
+                    <input type="number" id="height" class="in" >
+                
+                <div id="btn" class="d-flex ">
+                    <div><button class="btn btn-primary" id="submit" onclick="calcu()">Calculate BMI</button></div>
+                    <div> <button class="btn btn-secondary" onclick="reset()">RESET</button></div>
+                </div>
+
+                <!-- hidden contant -->
+                <div id="hidden">
+                    <p id="par"></p>
+                    <span id="par1"></span>
+                </div>
+
+
+
+
+
+            </div>
+        </div>
+
+    </div>
+    <!-- Footer -->
+    <div id="footer"></div>
+
+
+    <!-- js -->
+    <script>
+        function calcu() {
+            let w = document.getElementById("weight").value
+            let h = document.getElementById("height").value
+
+            // console.log(w,h);
+            let heightm = h / 100;
+            let height = heightm * heightm
+
+            let result = w / height;
+
+            //    console.log(result);
+                let a = document.getElementById("hidden");
+
+            if (result < 18.5) {
+                    par.innerHTML = `BMI: ${result}`,
+                    par1.innerHTML = "Underweight (Bad)"
+                a.style.backgroundColor="red",
+                a.style.color="white",
+                a.style.padding="20px"
+
+            } else if (result >= 18.5 && result <= 24.9) {
+                par.innerHTML = `BMI: ${result}`,
+                    par1.innerHTML = "Normal Weight (Good)"
+                a.style.backgroundColor="green",
+                a.style.color="white",
+                a.style.padding="20px"
+
+
+
+            } else if (result >= 25 && result <= 29.9) {
+
+                par.innerHTML = `BMI: ${result}`,
+                    par1.innerHTML = "Overweight (Average/Warning)"
+                     a.style.backgroundColor="yellow",
+                a.style.color="black",
+                a.style.padding="20px"
+
+
+
+            } else {
+
+                par.innerHTML = `BMI: ${result}`,
+                    par1.innerHTML = "Obesity (Higher)"
+                a.style.backgroundColor="red",
+                a.style.color="white",
+                a.style.padding="20px"
+
+
+
+            }
+
+
+        }
+// reset 
+function reset(){
+
+     document.getElementById("weight").value="";
+     document.getElementById("height").value="";
+}
+
+    </script>
+</body>
+
+</html>

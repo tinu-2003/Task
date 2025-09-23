@@ -122,16 +122,18 @@ button {
             let dobb = document.getElementById("dob").value;  
             let dob = new Date(dobb);
             let currdate = new Date()
+            
 
             const weeks = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
         // name display
                 
-        changename.innerHTML = "Hii "+name+" 📛";
+        changename.innerHTML = "Hii "+name+" ❤️";
 
         // year old
         let age  = currdate.getFullYear()-dob.getFullYear();
         let months = currdate.getMonth() - dob.getMonth();
         let days = currdate.getDate() - dob.getDate()
+
         // console.log(age,months,days);
 
          // born date
@@ -152,9 +154,11 @@ button {
         // console.log(dayleft);
         
     //  content //
+
            pa.innerHTML ="🎂 You are <b>"  +age+ " years, " + months+" months, "+days+" days </b> old"
            pa1.innerHTML="📆 You were born on a <b>"+weeks[borndate]
         pa2.innerHTML="⏳  Your next brithday is in <b>"+dayleft +" Days"
+          
         }
         
     </script>
